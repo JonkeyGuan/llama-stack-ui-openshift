@@ -1,0 +1,5 @@
+llama-stack[distribution]==0.2.16
+llama-stack-client==0.2.16
+pandas
+streamlit
+streamlit-option-menu
