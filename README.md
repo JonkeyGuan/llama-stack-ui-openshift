@@ -12,7 +12,7 @@ source .venv/bin/activate
 
 pip install -r requirements.txt
 
-export LLAMA_STACK_ENDPOINT=<llama stck server endpoint>
+export LLAMA_STACK_ENDPOINT=<llama stack server endpoint>
 
 streamlit run app.py
 ```
