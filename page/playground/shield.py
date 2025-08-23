@@ -435,8 +435,7 @@ def tool_chat_page():
         if violation_state["is_violation"]:
             st.session_state["agent_session_id"] = agent.create_session(session_name=f"tool_demo_{uuid.uuid4()}")
             st.session_state["messages"] = []
-        else:
-            st.session_state.messages.append({"role": "assistant", "content": response_content})
-
+        
+        st.session_state.messages.append({"role": "assistant", "content": response_content})
 
 tool_chat_page()

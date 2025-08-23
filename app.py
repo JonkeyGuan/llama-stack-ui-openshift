@@ -26,6 +26,7 @@ def main():
     rag_page = st.Page("page/playground/rag.py", title="RAG", icon="💬", default=False)
     tool_page = st.Page("page/playground/tools.py", title="Tools", icon="🛠", default=False)
     shield_page = st.Page("page/playground/shield.py", title="Shields", icon="🤖", default=False)
+    route_page = st.Page("page/playground/route.py", title="Routes", icon="🗺️", default=False)
 
     # Distribution pages
     resources_page = st.Page("page/distribution/resources.py", title="Resources", icon="🔍", default=False)
@@ -43,6 +44,7 @@ def main():
                 rag_page,
                 tool_page,
                 shield_page,
+                route_page,
                 application_evaluation_page,
                 native_evaluation_page,
             ],
