@@ -36,6 +36,7 @@ def tool_chat_page():
 
     shields = llama_stack_api.client.shields.list()
     shields_list = [shield.identifier for shield in shields]
+    is_violation = False
 
     def reset_agent():
         st.session_state.clear()
@@ -190,6 +191,8 @@ def tool_chat_page():
             st.markdown(msg["content"])
 
     if prompt := st.chat_input(placeholder=""):
+        violation_state = {"is_violation": False}
+        
         with st.chat_message("user"):
             st.markdown(prompt)
 
@@ -249,6 +252,7 @@ def tool_chat_page():
                         for r in results:
                             if r.get('status') == 'violation':
                                 yield f"    - [{r.get('status')}] {r.get('text')}\n"
+                        violation_state["is_violation"] = True
                         return
 
                 if payload.event_type == "step_progress" and hasattr(payload.delta, "text"):
@@ -409,6 +413,7 @@ def tool_chat_page():
                             yield "\n- **Details:**\n"
                             for r in results:
                                 yield f"    - [{r.get('status')}] {r.get('text')}\n"
+                            violation_state["is_violation"] = True
                             return
 
                     if payload.event_type == "step_progress":
@@ -427,7 +432,11 @@ def tool_chat_page():
         with st.chat_message("assistant"):
             response_content = st.write_stream(response_generator(turn_response))
 
-        st.session_state.messages.append({"role": "assistant", "content": response_content})
+        if violation_state["is_violation"]:
+            st.session_state["agent_session_id"] = agent.create_session(session_name=f"tool_demo_{uuid.uuid4()}")
+            st.session_state["messages"] = []
+        else:
+            st.session_state.messages.append({"role": "assistant", "content": response_content})
 
 
 tool_chat_page()
